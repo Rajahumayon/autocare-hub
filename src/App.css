@@ -1,0 +1,487 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+.app-layout {
+  display: flex;
+  width: 100%;
+  min-height: calc(100vh - 56px);
+}
+
+/* =================================
+   SIDEBAR
+================================= */
+
+.sidebar {
+  width: 240px;
+  min-width: 240px;
+  min-height: calc(100vh - 56px);
+
+  background: #111827;
+
+  padding: 24px 14px;
+
+  display: flex;
+  flex-direction: column;
+
+  position: relative;
+
+  z-index: 1000;
+}
+
+.sidebar-title {
+  padding: 0 12px 12px;
+
+  color: #6b7280;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+}
+
+.sidebar-link {
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 12px 14px;
+
+  color: #9ca3af;
+
+  text-decoration: none;
+
+  border-radius: 9px;
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+  transition: all 0.2s ease;
+}
+
+.sidebar-link svg {
+  font-size: 16px;
+
+  min-width: 18px;
+}
+
+.sidebar-link:hover {
+  background: #1f2937;
+
+  color: white;
+
+  transform: translateX(2px);
+}
+
+.sidebar-link.active {
+  background: #0d6efd;
+
+  color: white;
+
+  box-shadow: 0 4px 12px
+    rgba(13, 110, 253, 0.25);
+}
+
+.sidebar-divider {
+  height: 1px;
+
+  background: #1f2937;
+
+  margin: 15px 5px;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+
+  padding: 15px 12px 0;
+
+  border-top: 1px solid #1f2937;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  color: #6b7280;
+}
+
+/* Mobile sidebar header */
+
+.sidebar-mobile-header {
+  display: none;
+}
+
+.sidebar-close-btn {
+  border: none;
+
+  background: transparent;
+
+  color: #9ca3af;
+
+  font-size: 20px;
+
+  cursor: pointer;
+}
+
+/* =================================
+   MAIN CONTENT
+================================= */
+
+.main-content {
+  flex: 1;
+
+  width: 100%;
+
+  min-width: 0;
+
+  padding: 30px;
+
+  overflow-x: hidden;
+}
+
+/* =================================
+   OVERLAY
+================================= */
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* =================================
+   NAVBAR
+================================= */
+
+.mobile-menu-btn {
+  display: none;
+
+  border: none;
+
+  background: transparent;
+
+  color: white;
+
+  font-size: 22px;
+
+  padding: 5px 8px;
+
+  margin-right: 8px;
+}
+
+.navbar-right {
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+}
+
+.navbar-info {
+  text-align: right;
+}
+
+.user-avatar {
+  width: 40px;
+
+  height: 40px;
+
+  border-radius: 50%;
+
+  background: #0d6efd;
+
+  color: white;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-weight: bold;
+}
+
+/* =================================
+   GENERAL
+================================= */
+
+.card {
+  border-radius: 12px;
+
+  max-width: 100%;
+}
+
+.shadow-sm {
+  box-shadow:
+    0 4px 15px rgba(0, 0, 0, 0.05)
+    !important;
+}
+
+.btn {
+  border-radius: 8px;
+}
+
+.form-control,
+.form-select {
+  border-radius: 8px;
+
+  max-width: 100%;
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 992px) {
+
+  .sidebar {
+    width: 210px;
+
+    min-width: 210px;
+  }
+
+  .main-content {
+    padding: 24px;
+  }
+
+  .navbar-info {
+    display: none;
+  }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 768px) {
+
+  /* Navbar */
+
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .navbar {
+    min-height: 60px;
+  }
+
+  .navbar-brand span:last-child {
+    font-size: 16px;
+  }
+
+  .navbar-right {
+    gap: 8px;
+  }
+
+  .user-avatar {
+    width: 35px;
+
+    height: 35px;
+  }
+
+  /* Sidebar */
+
+  .sidebar {
+    position: fixed;
+
+    top: 0;
+
+    left: -270px;
+
+    width: 260px;
+
+    min-width: 260px;
+
+    height: 100vh;
+
+    min-height: 100vh;
+
+    padding: 20px 14px;
+
+    transition: left 0.3s ease;
+
+    z-index: 2000;
+
+    box-shadow:
+      5px 0 25px rgba(0, 0, 0, 0.2);
+  }
+
+  .sidebar.sidebar-open {
+    left: 0;
+  }
+
+  .sidebar-mobile-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    color: white;
+
+    padding: 0 10px 20px;
+
+    border-bottom: 1px solid #1f2937;
+
+    margin-bottom: 20px;
+  }
+
+  .sidebar-title {
+    display: block;
+  }
+
+  .sidebar-footer {
+    display: flex;
+  }
+
+  /* Overlay */
+
+  .sidebar-overlay {
+    display: block;
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.5);
+
+    z-index: 1500;
+  }
+
+  /* Main */
+
+  .main-content {
+    width: 100%;
+
+    padding: 20px 15px;
+  }
+}
+
+/* =================================
+   SMALL PHONES
+================================= */
+
+@media (max-width: 576px) {
+
+  .navbar {
+    padding-left: 10px !important;
+
+    padding-right: 10px !important;
+  }
+
+  .navbar-brand span:first-child {
+    width: 35px !important;
+
+    height: 35px !important;
+  }
+
+  .navbar-brand span:last-child {
+    font-size: 14px;
+  }
+
+  .user-avatar {
+    width: 34px;
+
+    height: 34px;
+  }
+
+  .main-content {
+    padding: 15px 10px;
+  }
+
+  /* Page headers */
+
+  .main-content h1 {
+    font-size: 24px;
+  }
+
+  .main-content h2 {
+    font-size: 22px;
+  }
+
+  .main-content h3 {
+    font-size: 20px;
+  }
+
+  /* Buttons */
+
+  .btn {
+    white-space: normal;
+  }
+
+  /* Header buttons */
+
+  .main-content
+    > div
+    > .d-flex.justify-content-between {
+    gap: 15px;
+
+    flex-wrap: wrap;
+  }
+
+  /* Cards */
+
+  .card-body {
+    padding: 16px !important;
+  }
+
+  .card-header {
+    padding: 16px !important;
+  }
+
+  /* Appointment date/time */
+
+  .d-flex.gap-4 {
+    flex-direction: column;
+
+    gap: 8px !important;
+  }
+}
+
+/* =================================
+   EXTRA SMALL PHONES
+================================= */
+
+@media (max-width: 400px) {
+
+  .navbar-brand span:last-child {
+    font-size: 13px;
+  }
+
+  .mobile-menu-btn {
+    font-size: 19px;
+
+    margin-right: 4px;
+  }
+
+  .main-content {
+    padding: 12px 8px;
+  }
+}
